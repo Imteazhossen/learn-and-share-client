@@ -38,26 +38,26 @@ import TermsAndConditions from "../Pages/TermsAndConditions/TermsAndConditions";
 import ContactUs from "../Pages/ContactUs/ContactUs";
 
 // ---------- Dashboard: shared pages ----------
-import DashboardHome from "../Pages/Dashboard/DashboardHome/DashboardHome";
+import DashboardHome from "../Pages/DashboardHome/DashboardHome";
 import Forbidden from "../Pages/Forbidden/Forbidden";
-import MyProfile from "../Pages/Dashboard/MyProfile/MyProfile";
-import Notifications from "../Pages/Dashboard/Notifications/Notifications";
+import MyProfile from "../Pages/DashBoard/MyProfile/MyProfile";
+import Notifications from "../Pages/DashBoard/Notifications/Notifications";
 
 // ---------- Dashboard: student (user) pages ----------
-import UserOverview from "../Pages/Dashboard/User/UserOverview";
-import MySkills from "../Pages/Dashboard/User/MySkills";
-import MySessions from "../Pages/Dashboard/User/MySessions";
-import MyAvailability from "../Pages/Dashboard/User/MyAvailability";
-import Wallet from "../Pages/Dashboard/User/Wallet";
-import MyReviews from "../Pages/Dashboard/User/MyReviews";
-import SessionRequest from "../Pages/Dashboard/User/SessionRequest";
-import SessionDetails from "../Pages/Dashboard/User/SessionDetails";
+import UserOverview from "../Pages/DashBoard/User/UserOverview";
+import MySkills from "../Pages/DashBoard/User/MySkills";
+import MySessions from "../Pages/DashBoard/User/MySessions";
+import MyAvailability from "../Pages/DashBoard/User/MyAvailability";
+import Wallet from "../Pages/DashBoard/User/Wallet";
+import MyReviews from "../Pages/DashBoard/User/MyReviews";
+import SessionRequest from "../Pages/DashBoard/User/SessionRequest";
+import SessionDetails from "../Pages/DashBoard/User/SessionDetails";
 
 // ---------- Dashboard: admin pages ----------
-import AdminOverview from "../Pages/Dashboard/Admin/AdminOverview";
-import ManageUsers from "../Pages/Dashboard/Admin/ManageUsers";
-import CreditRequests from "../Pages/Dashboard/Admin/CreditRequests";
-import ManageSessions from "../Pages/Dashboard/Admin/ManageSessions";
+import AdminOverview from "../Pages/DashBoard/Admin/AdminOverview";
+import ManageUsers from "../Pages/DashBoard/Admin/ManageUsers";
+import CreditRequests from "../Pages/DashBoard/Admin/CreditRequests";
+import ManageSessions from "../Pages/DashBoard/Admin/ManageSessions";
 
 export const router = createBrowserRouter([
     // =================================================================
