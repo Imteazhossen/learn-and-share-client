@@ -51,7 +51,7 @@ import MyAvailability from "../Pages/DashBoard/User/MyAvailability";
 import Wallet from "../Pages/DashBoard/User/Wallet";
 import MyReviews from "../Pages/DashBoard/User/MyReviews";
 import SessionRequest from "../Pages/DashBoard/User/SessionRequest";
-import SessionDetails from "../Pages/DashBoard/User/SessionDetails";
+// import SessionDetails from "../Pages/DashBoard/User/SessionDetails";
 
 // ---------- Dashboard: admin pages ----------
 import AdminOverview from "../Pages/DashBoard/Admin/AdminOverview";
@@ -107,9 +107,9 @@ export const router = createBrowserRouter([
             { path: "wallet", element: <Wallet /> },
             { path: "myReviews", element: <MyReviews /> },
             // Ask a student for a session ("/dashboard/sessionRequest/<teacherId>")
-            { path: "sessionRequest/:teacherId", element: <SessionRequest /> },
+            { path: "sessionRequest", element: <SessionRequest /> },
             // See one session's status, schedule and meeting info
-            { path: "sessionDetails/:sessionId", element: <SessionDetails /> },
+            // { path: "sessionDetails", element: <SessionDetails /> },
 
             // ---------- ADMIN pages (AdminRoute blocks everyone else) ----------
             {
