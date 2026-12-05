@@ -1,12 +1,11 @@
 
-import React, { useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router";
+import React, { useState, useContext } from "react";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 
 import {
   FaHome,
   FaBars,
   FaChartPie,
-  FaRegLightbulb,
   FaSearch,
   FaRegCalendarAlt,
   FaRegClock,
@@ -18,9 +17,14 @@ import {
   FaCoins,
   FaAngleDoubleLeft,
   FaAngleDoubleRight,
+  FaSignOutAlt,
 } from "react-icons/fa";
-import  {VscNewSession}  from "react-icons/vsc"
+
+import { VscNewSession } from "react-icons/vsc";
 import useUserRole from "../Hooks/useUserRole";
+
+// Import AuthContext
+import { AuthContext } from "../Contexts/AuthContext/AuthContext";
 
 // =====================================================
 // CONFIGURATION
@@ -141,9 +145,7 @@ const getLinksByRole = (role) => {
 // =====================================================
 
 const getPageTitle = (pathname, links) => {
-  const currentLink = links.find(
-    (link) => link.to === pathname
-  );
+  const currentLink = links.find((link) => link.to === pathname);
 
   if (currentLink) return currentLink.label;
 
@@ -162,7 +164,6 @@ function SidebarBrand({ collapsed, onToggle }) {
   return (
     <div className="px-4 pt-5 pb-3">
       <div className="flex items-center justify-between gap-2">
-
         <span className="text-xl font-black tracking-tight text-blue-600">
           <span className={collapsed ? "lg:hidden" : ""}>
             {APP_NAME}
@@ -185,7 +186,6 @@ function SidebarBrand({ collapsed, onToggle }) {
             <FaAngleDoubleLeft size={12} />
           )}
         </button>
-
       </div>
 
       <p
@@ -294,7 +294,6 @@ function TopBar({
 }) {
   return (
     <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-gray-100 bg-white px-4 py-3 md:px-8">
-
       {/* Mobile sidebar button */}
       <label
         htmlFor={DRAWER_ID}
@@ -339,7 +338,6 @@ function TopBar({
 
       {/* Avatar */}
       <Avatar name={displayName} photo={photo} />
-
     </header>
   );
 }
@@ -349,13 +347,32 @@ function TopBar({
 // =====================================================
 
 export default function DashboardLayout() {
-
   // Get logged-in user's role
   const roleInfo = useUserRole() ?? {};
 
   const role = roleInfo?.role;
-
   const roleLoading = roleInfo?.roleLoading ?? false;
+
+  // Get logout function from AuthContext
+  const { logOut } = useContext(AuthContext);
+
+  // React Router navigation
+  const navigate = useNavigate();
+
+  // Logout handler
+  const handleLogout = async () => {
+    try {
+      await logOut();
+
+      // Close mobile sidebar
+      closeMobileDrawer();
+
+      // Redirect to home after successful logout
+      navigate("/", { replace: true });
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  };
 
   // User information
   const displayName =
@@ -378,17 +395,13 @@ export default function DashboardLayout() {
   // Current route
   const location = useLocation();
 
-  const pageTitle = getPageTitle(
-    location.pathname,
-    links
-  );
+  const pageTitle = getPageTitle(location.pathname, links);
 
   // Sidebar collapse state
   const [collapsed, setCollapsed] = useState(false);
 
   return (
     <div className="drawer lg:drawer-open">
-
       {/* Mobile drawer checkbox */}
       <input
         id={DRAWER_ID}
@@ -401,7 +414,6 @@ export default function DashboardLayout() {
       {/* ================================================= */}
 
       <div className="drawer-content flex min-h-screen flex-col bg-[#f6f7f9]">
-
         {/* Top navigation */}
         <TopBar
           title={pageTitle}
@@ -416,7 +428,6 @@ export default function DashboardLayout() {
         <main className="flex-1 overflow-x-hidden p-4 md:p-8">
           <Outlet />
         </main>
-
       </div>
 
       {/* ================================================= */}
@@ -424,7 +435,6 @@ export default function DashboardLayout() {
       {/* ================================================= */}
 
       <div className="drawer-side z-30">
-
         {/* Mobile overlay */}
         <label
           htmlFor={DRAWER_ID}
@@ -437,7 +447,6 @@ export default function DashboardLayout() {
             collapsed ? "lg:w-20" : "lg:w-64"
           }`}
         >
-
           {/* Sidebar logo */}
           <SidebarBrand
             collapsed={collapsed}
@@ -446,7 +455,6 @@ export default function DashboardLayout() {
 
           {/* Sidebar navigation */}
           <nav className="flex-1 overflow-y-auto pb-4">
-
             {/* Loading state */}
             {roleLoading && <SidebarSkeleton />}
 
@@ -473,12 +481,11 @@ export default function DashboardLayout() {
                 No menu available for this account.
               </p>
             )}
-
           </nav>
 
-          {/* Back to home */}
-          <div className="border-t border-gray-100 px-3 py-3">
-
+          {/* Bottom actions */}
+          <div className="space-y-2 border-t border-gray-100 px-3 py-3">
+            {/* Back to Home */}
             <NavLink
               to="/"
               onClick={closeMobileDrawer}
@@ -494,11 +501,24 @@ export default function DashboardLayout() {
               </span>
             </NavLink>
 
-          </div>
+            {/* Logout Button */}
+            <button
+              type="button"
+              onClick={handleLogout}
+              title={collapsed ? "Logout" : undefined}
+              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-600 transition-colors hover:bg-red-50 ${
+                collapsed ? "lg:justify-center" : ""
+              }`}
+            >
+              <FaSignOutAlt size={16} className="shrink-0" />
 
+              <span className={collapsed ? "lg:hidden" : ""}>
+                Logout
+              </span>
+            </button>
+          </div>
         </aside>
       </div>
-
     </div>
   );
 }
