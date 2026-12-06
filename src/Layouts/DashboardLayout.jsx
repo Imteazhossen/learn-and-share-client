@@ -90,11 +90,7 @@ const USER_LINKS = [
     label: "Wallet",
     icon: FaWallet,
   },
-  {
-    to: "/dashboard/myReviews",
-    label: "My Reviews",
-    icon: FaRegStar,
-  },
+  
 ];
 
 // =====================================================
