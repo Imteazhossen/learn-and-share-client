@@ -24,9 +24,9 @@ const Footer = () => {
     {
       title: 'Legal',
       links: [
-        { name: 'Privacy Policy', path: '/privacy-policy' },
-        { name: 'Terms of Service', path: '/terms-of-service' },
-        { name: 'Contact', path: '/contact' },
+        { name: 'Privacy Policy', path: '/privacyPolicy' },
+        { name: 'Terms of Service', path: '/termsAndConditions' },
+        { name: 'Contact', path: '/contactUs' },
       ],
     },
   ];

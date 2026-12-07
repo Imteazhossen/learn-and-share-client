@@ -9,6 +9,7 @@ import { RouterProvider } from "react-router/dom";
 import "./index.css";
 import { router } from "./router/Router.jsx";
 import AuthProvider from "./Contexts/AuthContext/AuthProvider.jsx";
+import './index.css';
 
 // Create a single QueryClient instance
 const queryClient = new QueryClient();
