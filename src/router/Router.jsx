@@ -1,20 +1,18 @@
+
 // src/Routes/router.jsx
 // =====================================================================
 //  LEARN&SHARE (SkillSwap) — ALL PAGE ROUTES
 // =====================================================================
 //  Think of this file as the MAP of the website:
-//    "When the address bar says /dashboard/wallet, show the Wallet page."
 //
-//  The map has 2 big areas:
-//    1) PUBLIC area    -> anyone can visit  (Home, Explore, Login ...)
-//    2) DASHBOARD area -> only logged-in people (PrivateRoute)
-//         - student pages  -> any logged-in user
-//         - admin pages    -> wrapped in <AdminRoute> (admin only)
+//  1) PUBLIC AREA    -> Anyone can visit.
+//  2) DASHBOARD AREA -> Only logged-in users.
+//       - Student pages -> Logged-in students.
+//       - Admin pages   -> Admin only.
 //
-//  IMPORTANT: every "path" in the dashboard part matches a link in
-//  DashboardLayout.jsx. If you rename one, rename the other too.
-//  The import paths below are my best guess — change them to match
-//  where YOUR files really live.
+//  ERROR HANDLING:
+//  - Forbidden (403) -> User doesn't have permission.
+//  - ErrorPage       -> Page doesn't exist or unexpected route error.
 // =====================================================================
 
 import { createBrowserRouter } from "react-router";
@@ -22,14 +20,15 @@ import { createBrowserRouter } from "react-router";
 // ---------- Layouts & route guards ----------
 import RootLayout from "../Layouts/RootLayout";
 import DashboardLayout from "../Layouts/DashboardLayout";
-import PrivateRoute from "../Routes/PrivetRoute"; // keeps your original file name
+import PrivateRoute from "../Routes/PrivetRoute";
 import AdminRoute from "../Routes/AdminRoute";
+
+// ---------- Error pages ----------
+import Forbidden from "../Pages/Forbidden/Forbidden";
+import ErrorPage from "../Pages/ErrorPage/ErrorPage";
 
 // ---------- Public pages ----------
 import Home from "../Pages/Home/Home";
-
-
-
 import ExploreSkills from "../Pages/ExploreSkills/ExploreSkills";
 import Login from "../Pages/Login/Login";
 import Register from "../Pages/Register/Register";
@@ -39,7 +38,6 @@ import ContactUs from "../Pages/ContactUs/ContactUs";
 
 // ---------- Dashboard: shared pages ----------
 import DashboardHome from "../Pages/DashboardHome/DashboardHome";
-import Forbidden from "../Pages/Forbidden/Forbidden";
 import MyProfile from "../Pages/DashBoard/MyProfile/MyProfile";
 import Notifications from "../Pages/DashBoard/Notifications/Notifications";
 
@@ -51,7 +49,6 @@ import MyAvailability from "../Pages/DashBoard/User/MyAvailability";
 import Wallet from "../Pages/DashBoard/User/Wallet";
 import MyReviews from "../Pages/DashBoard/User/MyReviews";
 import SessionRequest from "../Pages/DashBoard/User/SessionRequest";
-// import SessionDetails from "../Pages/DashBoard/User/SessionDetails";
 
 // ---------- Dashboard: admin pages ----------
 import AdminOverview from "../Pages/DashBoard/Admin/AdminOverview";
@@ -59,59 +56,94 @@ import ManageUsers from "../Pages/DashBoard/Admin/ManageUsers";
 import CreditRequests from "../Pages/DashBoard/Admin/CreditRequests";
 import ManageSessions from "../Pages/DashBoard/Admin/ManageSessions";
 
+
 export const router = createBrowserRouter([
+
     // =================================================================
-    //  1) PUBLIC AREA  (inside RootLayout = navbar + footer)
+    //  1) PUBLIC AREA
+    //     RootLayout = Navbar + Footer
     // =================================================================
+
     {
         path: "/",
         Component: RootLayout,
+
+        // If an unexpected error occurs or a route is not found,
+        // React Router displays the ErrorPage component.
+        errorElement: <ErrorPage />,
+
         children: [
+
             { index: true, Component: Home },
+
             { path: "exploreSkills", Component: ExploreSkills },
+
             { path: "login", Component: Login },
+
             { path: "register", Component: Register },
+
             { path: "privacyPolicy", Component: PrivacyPolicy },
+
             { path: "termsAndConditions", Component: TermsAndConditions },
+
             { path: "contactUs", Component: ContactUs },
+
         ],
     },
 
+
     // =================================================================
-    //  2) DASHBOARD AREA  (inside DashboardLayout = sidebar + top bar)
-    //     PrivateRoute: not logged in -> sent to login
+    //  2) DASHBOARD AREA
+    //     PrivateRoute = Only authenticated users can enter.
     // =================================================================
+
     {
         path: "/dashboard",
+
         element: (
             <PrivateRoute>
                 <DashboardLayout />
             </PrivateRoute>
         ),
+
         children: [
-            // /dashboard -> a small page that sends each role to its own overview
+
+            // ---------- Dashboard Home ----------
             { index: true, element: <DashboardHome /> },
 
-            // Shown when someone opens a page they are not allowed to see
+
+            // ---------- Forbidden Page (403) ----------
+            // Displayed when a user tries to access a restricted page.
             { path: "forbidden", element: <Forbidden /> },
 
+
             // ---------- Shared by user AND admin ----------
+
             { path: "myProfile", element: <MyProfile /> },
+
             { path: "notifications", element: <Notifications /> },
 
-            // ---------- STUDENT pages ----------
-            { path: "userOverview", element: <UserOverview /> },
-            { path: "mySkills", element: <MySkills /> },
-            { path: "mySessions", element: <MySessions /> },
-            { path: "myAvailability", element: <MyAvailability /> },
-            { path: "wallet", element: <Wallet /> },
-            { path: "myReviews", element: <MyReviews /> },
-            // Ask a student for a session ("/dashboard/sessionRequest/<teacherId>")
-            { path: "sessionRequest", element: <SessionRequest /> },
-            // See one session's status, schedule and meeting info
-            // { path: "sessionDetails", element: <SessionDetails /> },
 
-            // ---------- ADMIN pages (AdminRoute blocks everyone else) ----------
+            // ---------- STUDENT pages ----------
+
+            { path: "userOverview", element: <UserOverview /> },
+
+            { path: "mySkills", element: <MySkills /> },
+
+            { path: "mySessions", element: <MySessions /> },
+
+            { path: "myAvailability", element: <MyAvailability /> },
+
+            { path: "wallet", element: <Wallet /> },
+
+            { path: "myReviews", element: <MyReviews /> },
+
+            { path: "sessionRequest", element: <SessionRequest /> },
+
+
+            // ---------- ADMIN pages ----------
+            // AdminRoute = Only admin users can access these pages.
+
             {
                 path: "adminOverview",
                 element: (
@@ -120,6 +152,7 @@ export const router = createBrowserRouter([
                     </AdminRoute>
                 ),
             },
+
             {
                 path: "manageUsers",
                 element: (
@@ -128,6 +161,7 @@ export const router = createBrowserRouter([
                     </AdminRoute>
                 ),
             },
+
             {
                 path: "creditRequests",
                 element: (
@@ -136,6 +170,7 @@ export const router = createBrowserRouter([
                     </AdminRoute>
                 ),
             },
+
             {
                 path: "manageSessions",
                 element: (
@@ -144,6 +179,8 @@ export const router = createBrowserRouter([
                     </AdminRoute>
                 ),
             },
+
         ],
     },
+
 ]);
