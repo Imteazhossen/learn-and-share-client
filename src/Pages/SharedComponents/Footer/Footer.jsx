@@ -5,20 +5,21 @@ import logo from '../../../assets/logo.png';
 import giantWordmark from '../../../assets/Giant_wordmark.png';
 
 const Footer = () => {
+  // Every path below exists in router.jsx
   const footerColumns = [
     {
-      title: 'Product',
+      title: 'Explore',
       links: [
-        { name: 'Features', path: '/features' },
-        { name: 'How it works', path: '/how-it-works' },
-        { name: 'FAQ', path: '/faq' },
+        { name: 'Home', path: '/' },
+        { name: 'Explore Skills', path: '/exploreSkills' },
       ],
     },
     {
-      title: 'Community',
+      title: 'Account',
       links: [
-        { name: 'Reviews', path: '/reviews' },
-        { name: 'About', path: '/about' },
+        { name: 'Log in', path: '/login' },
+        { name: 'Register', path: '/register' },
+        { name: 'My Dashboard', path: '/dashboard' },
       ],
     },
     {
@@ -78,19 +79,25 @@ const Footer = () => {
             </p>
           </motion.div>
 
-          {/* Right: 3 Link Columns */}
+          {/* Right: 3 Link Columns (2 per row on phones, the last one spans the full row) */}
           <motion.div
             variants={itemVariants}
-            className="grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-14 lg:gap-16"
+            className="grid w-full grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 sm:gap-x-14 lg:w-auto lg:gap-x-16"
           >
-            {footerColumns.map((col) => (
-              <div key={col.title} className="space-y-3.5">
+            {footerColumns.map((col, index) => (
+              <div
+                key={col.title}
+                className={`space-y-3.5 ${
+                  index === footerColumns.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                }`}
+              >
                 <h3 className="text-sm font-medium text-gray-200">{col.title}</h3>
                 <ul className="space-y-2.5 text-xs sm:text-sm">
                   {col.links.map((item) => (
                     <li key={item.name}>
                       <NavLink
                         to={item.path}
+                        end
                         className={({ isActive }) =>
                           `inline-block transition-colors duration-200 ${
                             isActive

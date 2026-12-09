@@ -14,7 +14,7 @@ export default function Contact(){
         <div className="mail-art" aria-hidden="true"><div className="mail-bubble">•••</div><Mail size={90} strokeWidth={1.5}/><span className="mail-paper">≡<br/>≡</span></div>
         <h2>Let's Start a Conversation</h2>
         <p>Questions, feedback, a skill you’d love to see on campus, or a problem to report. Tell us and a real person will answer.</p>
-        <a className="contact-line" href="mailto:privacy@learn&share.example"><Mail/>privacy@learn&share.example</a>
+        <a className="contact-line" href="mailto:privacy@learn&share.example"><Mail/>imteaz.hossen693@gmail.com</a>
         <div className="contact-line"><MapPin/>Dhaka, Bangladesh</div>
         <div className="contact-line"><Clock/>Support hours Sun–Thu, 10:00–18:00 (BST)</div>
       </motion.article>
