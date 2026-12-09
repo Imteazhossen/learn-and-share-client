@@ -79,7 +79,7 @@ import girlImg from '../../assets/girl.jpg';
 // ---------------------------------------------------------------------
 
 // Where your server runs. Change it (or set VITE_API_URL) when you deploy.
-const API_BASE_URL = import.meta.env?.VITE_API_URL ?? 'http://localhost:5000';
+const API_BASE_URL = import.meta.env?.VITE_API_URL ?? 'https://learn-and-share-server.vercel.app/';
 const http = axios.create({ baseURL: API_BASE_URL });
 
 // Your highlight colours
